@@ -239,13 +239,43 @@ module yoke_mask(side) {
         intersection() { circle(r=neck_r); translate([-(xf+neck_relief), 0]) square([2*(xf+neck_relief), 20]); }
     }
 }
+// Spread the root out over the end face, in the space above the knob.
+module yoke_root() {
+    root_z = clr;
+    root_r = min(yoke_ro+2.5, lip_ri-clr);
+    rotate_extrude() polygon([
+        [hub_r(0)+yoke_hub_clr, root_z], [yoke_ro, root_z],
+        [root_r, n_zc], [root_r, n_zc+eps], [hub_r(0)+yoke_hub_clr, n_zc+eps]]);
+}
+
+// A triangular gusset above the tube crest braces the loaded end in the
+// turning direction. Keep it outside the blend at the hub.
+module yoke_gusset(side) {
+    face_x = yoke_w/2 + yoke_face_clr;
+    channel_x = br_w/2 + fit;
+    if (face_x > channel_x) rotate(btn_ang-90) scale([side,1,1])
+        intersection() {
+            translate([0,yoke_ro,0]) rotate([90,0,0]) linear_extrude(yoke_ro)
+                polygon([[face_x+eps, tube_top_z+clr], [face_x+eps, n_zc+eps],
+                         [channel_x, n_zc+eps]]);
+            translate([0,0,tube_top_z]) linear_extrude(n_zc-tube_top_z+2*eps)
+                difference() { circle(r=yoke_ro); circle(r=neck_r); }
+        }
+}
+
 module yoke() {
     side = cold_cw ? -1 : 1;
     difference() {
-        intersection() {
-            yoke_collar(n_zc+eps);
-            translate([0,0,-yoke_depth-1]) linear_extrude(yoke_depth+n_zc+2) rotate(btn_ang-90) yoke_mask(side);
+        union() {
+            intersection() {
+                union() { yoke_collar(n_zc+eps); yoke_root(); }
+                translate([0,0,-yoke_depth-1]) linear_extrude(yoke_depth+n_zc+2) rotate(btn_ang-90) yoke_mask(side);
+            }
+            yoke_gusset(side);
         }
+        // Cut the full width of the flared root for straight bridge insertion.
+        rotate(btn_ang-90) translate([-br_w/2-fit, -knob_r, -yoke_depth-eps])
+            cube([br_w+2*fit, 2*knob_r, yoke_depth+n_zc+3*eps]);
         // flex room for the clip leg on the far side (only as deep as the leg goes)
         rotate(clip_ang) for (m=[0,1]) mirror([m,0,0])
             translate([cl_ro-prong_t-1.45, -(clip_w/2+0.3), hook_tip_z-0.6]) cube([10, clip_w+0.6, 20]);

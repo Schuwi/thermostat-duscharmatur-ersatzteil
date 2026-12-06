@@ -121,7 +121,9 @@ Torque goes into the knob through three paths: the yoke on the tube, the bridge 
 slots, and the keys in the lip notches. The yoke only pushes in the cold direction, which is
 the stiff one; it bears on the tube close to the bore wall. The clip sits on the other side
 of the tube. The bridge and clip are separate parts so that they can be printed with the
-layers running along their legs.
+layers running along their legs. The yoke flares outward where it joins the cap. A triangular
+gusset above the button tube braces the loaded end. The straight passage through the yoke
+lets the bridge slide into place. The reinforced body still needs a physical torque test.
 
 ![Body underside with the yoke](renders/body_underside.png)
 
@@ -144,7 +146,7 @@ layers running along their legs.
 
 ### Assembly
 
-1. Lay the bridge into its channel on the underside of the body.
+1. From the open end of the sleeve, align the bridge with the gap in the saddle. Slide it straight into its channel with the legs pointing towards the sleeve opening.
 2. Push the body onto the knob.
 3. Drop the clip in from the top until its hooks snap into the bore.
 

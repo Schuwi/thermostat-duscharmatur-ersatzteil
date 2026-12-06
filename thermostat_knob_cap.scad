@@ -184,7 +184,7 @@ hook_tip_z = lip_h + cap_h - cap_total_h; // same reach as old prongs (-3.87)
 // --- tube yoke: collar around the (conical) hub with ONE load face against the side of the tube ---
 // The face pushes the tube when turning towards cold. It bears near the bore wall, where the
 // tube has a sharp edge; near the hub it is relieved because the tube blends into the hub there.
-yoke_w     = 11.6;  // tube width from the gauge print (narrowest gauge that seats). PLACEHOLDER
+yoke_w     = 11.0;  // narrowest gauge that seats without force (two notches)
 yoke_face_clr = 0.05; // gap between load face and tube
 yoke_depth = 10.5;  // reach below end face (tube axis is ~8.4-8.9 down, floor at 13.35) [M]
 yoke_hub_clr = 0.3; // clearance to the conical hub

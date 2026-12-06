@@ -5,8 +5,8 @@ A 3D-printable replacement for the end cap of the temperature knob on the
 with a reconstructed, parametric OpenSCAD model of the knob so nobody has to measure it again.
 
 > **Status: work in progress. The cap has not been printed or test-fitted yet.**
-> A first set of gauges has been printed and showed that the hub is conical, which this
-> version accounts for; the cap itself has not been printed.
+> On the measured fixture, the two-notch gauge (11.0 mm) fit snugly. The one-notch gauge
+> (10.7 mm) needed force to seat.
 > The knob dimensions are caliper measurements from one fixture; a few are still estimates
 > (marked `[E]` in the source). Print the gauges and the fit test before the full cap.
 
@@ -135,8 +135,8 @@ layers running along their legs.
 2. **Check the cold direction.** On the fixture measured here, colder is clockwise looking
    at the end face, which is `cold_cw = true`. If yours turns the other way, set it to `false`.
    This puts the load face of the yoke on the correct side of the tube and the clip on the other.
-3. Set `yoke_w` in `thermostat_knob_cap.scad` and export the body again.
-   `stl/body.stl` in this repository still uses a **placeholder** `yoke_w = 11.6`.
+3. If your gauge result differs, set `yoke_w` in `thermostat_knob_cap.scad` and export
+   the body and fit-test body again. Both included STLs use `yoke_w = 11.0`.
 4. Optionally print `stl/body_fit_test.stl` (body without wings) with the bridge and clip to
    check the fit.
 

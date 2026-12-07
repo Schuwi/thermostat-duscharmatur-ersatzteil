@@ -1,213 +1,240 @@
-# Replacement temperature-knob cap for the Home Creation thermostat shower mixer
+# Ersatzkappe für den Temperaturgriff der Home Creation Thermostat-Duscharmatur
 
-A 3D-printable replacement for the end cap of the temperature knob on the
-**Home Creation "Thermostat-Duscharmatur"** (made by Franz Joseph Schütte GmbH, sold by ALDI),
-with a reconstructed, parametric OpenSCAD model of the knob so nobody has to measure it again.
+[English](README.en.md)
 
-> **Status — Printed and tested on the measured fixture.**
-> The cap was printed as designed and worked smoothly under load with warm water running.
-> With the replacement cap fitted, the temperature knob was much easier to turn.
-> Long-term durability in regular use remains to be seen.
+Diese 3D-druckbare Kappe ersetzt die Endkappe am Temperaturgriff der
+**Home Creation „Thermostat-Duscharmatur“** (Hersteller Franz Joseph Schütte GmbH,
+verkauft bei ALDI). Der Griff ist als parametrisches OpenSCAD-Modell enthalten.
+So lassen sich die Maße nachschlagen und die Konstruktion anpassen.
+
+> **Stand — Gedruckt und an der vermessenen Armatur erprobt.**
+> Die Kappe wurde ohne Änderungen gedruckt und funktionierte auch unter Last bei laufendem
+> warmem Wasser einwandfrei. Mit der Ersatzkappe ließ sich der Temperaturgriff deutlich
+> leichter drehen. Wie lange sie im regelmäßigen Gebrauch hält, muss sich noch zeigen.
 >
-> The two-notch gauge (11.0 mm) fit snugly. The one-notch gauge (10.7 mm) needed force to seat.
-> The knob dimensions are caliper measurements from one fixture; a few are still estimates
-> (marked `[E]` in the source). See [Before you print the cap](#before-you-print-the-cap)
-> to check the fit on your fixture.
+> Die Lehre mit zwei Kerben (11,0 mm) saß passgenau. Die Lehre mit einer Kerbe (10,7 mm)
+> ließ sich nur mit Kraft ganz aufsetzen. Die Maße stammen von einer einzelnen Armatur
+> und wurden mit einem Messschieber ermittelt. Einige Maße sind geschätzt und im
+> Quelltext mit `[E]` markiert. Unter [Vor dem Druck](#vor-dem-druck) steht, wie sich
+> die Passform an der eigenen Armatur prüfen lässt.
 
-![Replacement cap on the knob](renders/assembly.png)
+![Ersatzkappe auf dem Temperaturgriff](renders/assembly.png)
 
-## The problem
+## Passt das zu meiner Armatur?
 
-While the shower is running, and for a while afterwards, the temperature knob becomes very
-hard to turn towards *colder* (warmer stays easy). With wet hands the smooth 40 mm chrome
-cylinder cannot be gripped well enough. The original cap has one small lever that is meant
-to help, but:
-
-- the lever sticks out less than 3 mm, so it gives almost no leverage, and
-- all the torque from that lever goes through two thin plastic clips on the inside of the cap.
-  Those clips snap off, after which the cap just spins on the knob.
-
-On the fixture measured here, one of the two slots the clips sat in is also visibly dented
-on the wall that takes the load when turning towards cold.
-
-| Fixture with the cap removed | Original cap, inside | Original cap, outside |
-|---|---|---|
-| ![Fixture](images/fixture_without_cap.jpg) | ![Old cap inside](images/old_cap_inside.jpg) | ![Old cap outside](images/old_cap_outside.jpg) |
-
-The two whitish T-shaped marks on the inside of the cap are the stumps of the broken clips.
-
-## Is this your fixture?
-
-| | |
+| Merkmal | Angabe |
 |---|---|
-| Brand / product | Home Creation, "Thermostat-Duscharmatur", verchromt |
-| Manufacturer | Franz Joseph Schütte GmbH |
-| Sold by | ALDI |
-| Article number | 9735 \| 52520AYD |
-| Sales week | 40/23 |
+| Marke / Produkt | Home Creation, „Thermostat-Duscharmatur“, verchromt |
+| Hersteller | Franz Joseph Schütte GmbH |
+| Verkauft bei | ALDI |
+| Artikelnummer | 9735 \| 52520AYD |
+| Verkaufswoche | 40/23 |
 | GTIN | 4065001000189 |
 | AN | 29097357 |
-| Manual code | A-BAD-THDU-52520AYD-AS_0323 (manual dated 2023/2024) |
-| Package size | ca. 27 × 5.5 × 7 cm |
-| Marking on the knob | `Φ40-3`, moulded into the knob end face and into the inside of the cap |
+| Kennzeichnung der Anleitung | A-BAD-THDU-52520AYD-AS_0323 (Datumsangabe 2023/2024) |
+| Verpackungsmaße | ca. 27 × 5,5 × 7 cm |
+| Kennzeichnung am Griff | `Φ40-3`, in die Stirnfläche des Griffs und die Innenseite der Kappe eingeformt |
 
-![Packaging, front](images/packaging_front.jpg)
-![Packaging, bottom](images/packaging_bottom.jpg)
+![Verpackung, Vorderseite](images/packaging_front.jpg)
+![Verpackung, Unterseite](images/packaging_bottom.jpg)
 
-<img src="images/manual_cover.jpg" alt="Manual cover" width="320">
+<img src="images/manual_cover.jpg" alt="Titelseite der Bedienungsanleitung" width="320">
 
-Other revisions or similar-looking fixtures may differ. Compare your knob with the photo and
-the dimension table below before printing.
+Andere Ausführungen und ähnlich aussehende Armaturen können abweichen. Vor dem Druck
+den eigenen Griff mit dem Foto und der Maßtabelle unten vergleichen.
 
-The product comes with a three-year manufacturer warranty. If yours is still covered, asking
-the manufacturer's customer service for a replacement cap is worth trying first.
+Für das Produkt gilt eine dreijährige Herstellergarantie. Läuft sie noch, lohnt sich
+zuerst eine Anfrage beim Kundendienst des Herstellers nach einer Ersatzkappe.
 
-## Knob dimensions
+## Das Problem
 
-Looking at the end face of the knob with the override button at the top:
-the two slots are at the top and bottom, the two lip notches are left and right,
-the four bore recesses are on the diagonals, and the original lever sat on the left.
+Bei laufender Dusche und noch eine Weile danach lässt sich der Temperaturgriff nur
+schwer in Richtung *kälter* drehen. In Richtung *wärmer* geht er weiterhin leicht.
+Mit nassen Händen lässt sich der glatte, verchromte Zylinder mit 40 mm Durchmesser
+schlecht greifen. Der kleine Hebel an der Originalkappe soll das Drehen erleichtern.
 
-![Knob end face](images/knob_end_face.jpg)
+- Der Hebel steht weniger als 3 mm über und bietet daher kaum Hebelwirkung.
+- Das gesamte Drehmoment vom Hebel geht über zwei dünne Kunststoffclips an der Innenseite
+  der Kappe. Wenn sie abbrechen, dreht sich die Kappe auf dem Griff durch.
 
-All values in mm.
+An der vermessenen Armatur ist außerdem in einer der beiden Nuten, in denen die Clips
+saßen, eine Druckstelle zu sehen. Sie sitzt an der Wand, die beim Drehen in Richtung
+*kälter* belastet wird.
 
-| Feature | Value | Source |
+| Armatur ohne Kappe | Originalkappe von innen | Originalkappe von außen |
 |---|---|---|
-| Knob outer diameter | 39.47 | measured |
-| Knob length, seam to lip top | 34.64 | measured |
-| Rim lip: height above end face / wall thickness | 1.03 / 1.08 | measured |
-| Lip notches | 2, opposite each other, 3.0 wide | measured |
-| Central bore | 24.78 | measured |
-| Hub around the screw, at its top | 15.01 | measured |
-| Hub at the bore floor | about 16.8: the hub is a cone, a 4.0 drill bit just fits between hub and bore wall at the floor | derived |
-| Bore wall | straight (not tapered) | checked |
-| Bore floor below end face | 13.3–13.4 | measured |
-| Screw head | level with the top of the lip | observed |
-| Arc slots: span across outer edges | 34.20 | measured |
-| Arc slots: size | 6.0–6.4 × 1.7 | measured |
-| Slot next to the button | closed pocket, 3.6 deep | measured |
-| Slot opposite the button | wall about 2 deep, open below to about 17 | measured |
-| Bore recesses (snap seats) | 4, at least 5 wide, edge at most 2 below the face | measured, hard to reach |
-| Tube from hub to button: diameter | about 11 (±0.5, possibly 12) | measured, hard to reach |
-| Tube: top below end face | 2.85 | measured |
-| Tube: where it meets the hub | soft blend; the edge where it meets the bore wall is sharp | observed |
-| Override button: diameter / height | 9.3 / 5.5 | measured |
-| Override button: axis below lip top | 9.95 | measured |
-| Clear radius around the knob axis | at least 60; wall at about 86 | measured on one installation |
+| ![Armatur ohne Kappe](images/fixture_without_cap.jpg) | ![Innenseite der Originalkappe](images/old_cap_inside.jpg) | ![Außenseite der Originalkappe](images/old_cap_outside.jpg) |
 
-Original cap:
+Die beiden weißlichen T-förmigen Stellen auf der Innenseite sind die Reste
+der abgebrochenen Clips.
 
-| Feature | Value |
+## Maße des Temperaturgriffs
+
+Beim Blick auf die Stirnfläche des Griffs liegt die Taste zum Überwinden der
+Temperatursperre (im Folgenden **Sperrtaste**) oben. Die beiden Nuten liegen oben und
+unten, die Kerben im Rand links und rechts. Die vier Rastöffnungen in der Bohrungswand
+liegen diagonal. Der ursprüngliche Hebel saß links.
+
+![Stirnfläche des Temperaturgriffs](images/knob_end_face.jpg)
+
+Alle Maße in mm.
+
+| Merkmal | Wert | Herkunft |
+|---|---|---|
+| Außendurchmesser des Griffs | 39,47 | gemessen |
+| Grifflänge von der Fuge bis zur Randoberkante | 34,64 | gemessen |
+| Rand über der Stirnfläche, Höhe / Wandstärke | 1,03 / 1,08 | gemessen |
+| Kerben im Rand | 2 gegenüberliegende Kerben, je 3,0 breit | gemessen |
+| Durchmesser der mittigen Bohrung | 24,78 | gemessen |
+| Durchmesser der Nabe um die Schraube, oben | 15,01 | gemessen |
+| Durchmesser der Nabe am Bohrungsgrund | ca. 16,8. Die Nabe ist konisch. Am Bohrungsgrund passt ein 4,0-mm-Bohrer gerade zwischen Nabe und Bohrungswand. | abgeleitet |
+| Bohrungswand | zylindrisch | geprüft |
+| Bohrungsgrund unter der Stirnfläche | 13,3–13,4 | gemessen |
+| Schraubenkopf | bündig mit der Randoberkante | beobachtet |
+| Bogenförmige Nuten, Abstand über die Außenkanten | 34,20 | gemessen |
+| Bogenförmige Nuten, Größe | 6,0–6,4 × 1,7 | gemessen |
+| Nut an der Sperrtaste | geschlossene Tasche, 3,6 tief | gemessen |
+| Nut gegenüber der Sperrtaste | Wand etwa 2 tief, darunter offen bis etwa 17 | gemessen |
+| Rastöffnungen in der Bohrungswand | 4, mindestens 5 breit, Oberkante höchstens 2 unter der Stirnfläche | gemessen, schwer zugänglich |
+| Durchmesser des Rohrs von der Nabe zur Sperrtaste | ca. 11 (±0,5, möglicherweise 12) | gemessen, schwer zugänglich |
+| Rohroberkante unter der Stirnfläche | 2,85 | gemessen |
+| Übergänge des Rohrs | gerundeter Übergang an der Nabe, scharfe Kante an der Bohrungswand | beobachtet |
+| Sperrtaste, Durchmesser / Höhe | 9,3 / 5,5 | gemessen |
+| Achse der Sperrtaste unter der Randoberkante | 9,95 | gemessen |
+| Freier Radius um die Griffachse | mindestens 60, Wandabstand ca. 86 | an einer montierten Armatur gemessen |
+
+**Originalkappe**
+
+| Merkmal | Wert |
 |---|---|
-| Outer diameter | 39.42 |
-| Height | 8.01 |
-| Height including prongs | 12.93 |
-| Width across the lever | 42.33 |
-| Lever length | 22.13 |
-| Prongs: across outside / inside | 24.15 / 21.31 |
-| Prong thickness including hook | 2.33 |
-| Broken clip footprint | 6.06 × 1.22 |
+| Außendurchmesser | 39,42 |
+| Höhe | 8,01 |
+| Höhe einschließlich der Zinken | 12,93 |
+| Breite einschließlich des Hebels | 42,33 |
+| Hebellänge | 22,13 |
+| Gegenüberliegende Zinken, Außenmaß / Innenmaß | 24,15 / 21,31 |
+| Zinkendicke einschließlich Haken | 2,33 |
+| Grundfläche eines abgebrochenen Clips | 6,06 × 1,22 |
 
-## The replacement cap
+## Die Ersatzkappe
 
-![Exploded view](renders/exploded.png)
+![Explosionsansicht der Ersatzkappe](renders/exploded.png)
 
-Three printed parts:
-
-| Part | Function | Print orientation |
+| Druckteil | Funktion | Druckausrichtung |
 |---|---|---|
-| **Body** | Cap with two wings, a 16 mm sleeve over the knob, keys into the two lip notches, and a yoke: a collar that reaches through the bore around the conical hub and has one load face against the side of the tube between hub and button | Top face on the bed, no supports |
-| **Bridge** | Bar across the end face with two legs into the arc slots | Lying on its side |
-| **Clip** | U-clip with hooked legs into two of the bore recesses; holds the cap on | Lying on its side |
+| **Kappenkörper** ([`body.stl`](stl/body.stl)) | Zwei Griffflügel, eine 16 mm lange Hülse über dem Griff und Mitnehmer für die beiden Randkerben. Die Gabel reicht als Kragen in die Bohrung um die konische Nabe. Eine Anlagefläche stützt sich seitlich am Rohr zwischen Nabe und Sperrtaste ab. | Oberseite auf dem Druckbett, ohne Stützstrukturen |
+| **Brücke** ([`bridge.stl`](stl/bridge.stl)) | Bügel quer über der Stirnfläche, dessen zwei Schenkel in die bogenförmigen Nuten greifen. | Auf der Seite liegend |
+| **Halteclip** ([`clip.stl`](stl/clip.stl)) | U-förmiger Clip. Seine Haken rasten in zwei der Rastöffnungen in der Bohrungswand ein und halten die Kappe fest. | Auf der Seite liegend |
 
-Torque goes into the knob through three paths: the yoke on the tube, the bridge legs in the
-slots, and the keys in the lip notches. The yoke only pushes in the cold direction, which is
-the stiff one; it bears on the tube close to the bore wall. The clip sits on the other side
-of the tube. The bridge and clip are separate parts so that they can be printed with the
-layers running along their legs. The yoke flares outward where it joins the cap. A triangular
-gusset above the button tube braces the loaded end. The straight passage through the yoke
-lets the bridge slide into place.
+Das Drehmoment wird über drei Stellen in den Griff eingeleitet. Die Gabel drückt auf das
+Rohr, die Brücke greift in die Nuten und die Mitnehmer greifen in die Randkerben. Die Gabel
+drückt nur in der schwergängigen Richtung *kälter* und liegt nahe der Bohrungswand am Rohr
+an. Der Halteclip sitzt auf der anderen Seite des Rohrs. Brücke und Halteclip werden einzeln
+gedruckt, damit die Druckschichten längs zu ihren Schenkeln verlaufen. Die Gabel verbreitert
+sich am Übergang zur Kappe. Eine dreieckige Verstärkungsrippe über dem Rohr stützt ihr
+belastetes Ende ab. Durch den geraden Kanal in der Gabel lässt sich die Brücke einschieben.
 
-![Body underside with the yoke](renders/body_underside.png)
+![Unterseite des Kappenkörpers mit Gabel](renders/body_underside.png)
 
-### Before you print the cap
+### Vor dem Druck
 
-1. **Print `stl/tube_gauges.stl`** (flange down). These are six collars with gaps of 10.7,
-   11.0, 11.3, 11.6, 11.9 and 12.2 mm, marked with one to six notches on the rim. Drop each
-   over the hub with the gap towards the button. The narrowest one that goes fully down, with
-   its flange flat on the end face, gives `yoke_w`. If none of them seats without being
-   forced, the hub cone on your knob differs from the one measured here.
-2. **Check the cold direction.** On the fixture measured here, colder is clockwise looking
-   at the end face, which is `cold_cw = true`. If yours turns the other way, set it to `false`.
-   This puts the load face of the yoke on the correct side of the tube and the clip on the other.
-3. If your gauge result differs, set `yoke_w` in `thermostat_knob_cap.scad` and export
-   the body and fit-test body again. Both included STLs use `yoke_w = 11.0`.
-4. Optionally print `stl/body_fit_test.stl` (body without wings) with the bridge and clip to
-   check the fit.
+1. **[`stl/tube_gauges.stl`](stl/tube_gauges.stl) mit dem Flansch nach unten drucken.**
+   Die sechs Lehren haben Spaltbreiten von 10,7, 11,0, 11,3, 11,6, 11,9 und 12,2 mm.
+   Sie sind am Rand mit einer bis sechs Kerben markiert. Jede Lehre mit dem Spalt zur
+   Sperrtaste über die Nabe setzen. Die schmalste Lehre, deren Flansch ohne Kraft ganz
+   auf der Stirnfläche aufliegt, ergibt den Wert für `yoke_w`. Wenn keine Lehre ohne
+   Kraft ganz aufliegt, weicht der Konus der Nabe vom vermessenen Griff ab.
+2. **Drehrichtung prüfen.** Beim Blick auf die Stirnfläche des vermessenen Griffs geht
+   es im Uhrzeigersinn in Richtung *kälter*. Dafür steht `cold_cw = true`. Geht es bei
+   der eigenen Armatur andersherum, `cold_cw` auf `false` setzen. So liegen die
+   Anlagefläche der Gabel und der Halteclip jeweils auf der richtigen Seite des Rohrs.
+3. Bei einem anderen Ergebnis der Lehrenmessung `yoke_w` in
+   [`thermostat_knob_cap.scad`](thermostat_knob_cap.scad) anpassen. Bei geänderter
+   Spaltbreite oder Drehrichtung den Kappenkörper und den Testkörper neu exportieren.
+   Die mitgelieferten STL-Dateien für diese beiden Körper verwenden `yoke_w = 11.0`
+   und `cold_cw = true`.
+4. Für eine Passprobe lässt sich zuerst der Körper ohne Griffflügel
+   ([`stl/body_fit_test.stl`](stl/body_fit_test.stl)) zusammen mit der Brücke und
+   dem Halteclip drucken.
 
-![Tube gauges](renders/tube_gauges.png)
+![Lehren für die Spaltbreite am Rohr](renders/tube_gauges.png)
 
-### Assembly
+### Montage
 
-1. From the open end of the sleeve, align the bridge with the gap in the saddle. Slide it straight into its channel with the legs pointing towards the sleeve opening.
-2. Push the body onto the knob.
-3. Drop the clip in from the top until its hooks snap into the bore.
+1. Die Brücke von der offenen Seite der Hülse an der Aussparung in der Gabel ausrichten.
+   Gerade in den Kanal einschieben. Die Schenkel zeigen zur Hülsenöffnung.
+2. Den Kappenkörper auf den montierten Griff schieben.
+3. Den Halteclip von oben einsetzen, bis seine Haken in der Bohrungswand einrasten.
 
 ### Material
 
-PETG is the intended material. ASA should work as well. PLA is not suitable for a hot shower.
+Die Kappe ist für PETG ausgelegt. ASA sollte ebenfalls funktionieren. PLA ist für eine
+warme Dusche ungeeignet.
 
-## Using the OpenSCAD file
+## Das OpenSCAD-Modell anpassen
 
-`thermostat_knob_cap.scad` contains the knob, the original cap and the replacement cap.
-Set `show` at the top of the file:
+Die Datei [`thermostat_knob_cap.scad`](thermostat_knob_cap.scad) enthält den Griff,
+die Originalkappe und die Ersatzkappe. Die Kommentare erklären die wichtigen Maße und
+Bauteile auch auf Deutsch. Die Namen der Parameter und Module stehen hier so wie in der
+Datei. Dezimalzahlen im Quelltext mit einem Punkt schreiben, zum Beispiel `11.0`.
 
-| `show` | Result |
+Über `show` am Anfang der Datei lässt sich die Ansicht oder das Druckteil auswählen.
+
+| `show` | Ergebnis |
 |---|---|
-| `v2_assembly`, `v2_exploded` | Replacement cap on the knob |
-| `v2_body_print`, `v2_bridge_print`, `v2_clip_print` | Parts in print orientation |
-| `v2_gauges_print`, `v2_fit_body_print` | Test prints |
-| `knob`, `cap`, `assembly`, `exploded` | Reference models of the knob and the original cap |
+| `v2_assembly`, `v2_exploded` | Ersatzkappe am Griff und Explosionsansicht |
+| `v2_section_clip`, `v2_section_bridge` | Schnittansichten durch Halteclip und Brücke zur Kontrolle des Eingriffs |
+| `v2_body_print`, `v2_bridge_print`, `v2_clip_print` | Einzelteile in Druckausrichtung |
+| `v2_plate` | Alle drei Teile in Druckausrichtung nebeneinander |
+| `v2_gauges_print`, `v2_fit_body_print` | Lehren und Körper für die Passprobe |
+| `knob`, `cap`, `assembly`, `exploded` | Referenzmodelle des Griffs und der Originalkappe |
 
-Parameters you are most likely to change:
+Nach einer Änderung zuerst die montierte Ansicht oder eine Schnittansicht prüfen.
+Für eine Passprobe `v2_fit_body_print` wählen. Zum Export eines Druckteils die
+gewünschte Druckansicht wählen, mit **F6** rendern und als STL exportieren.
 
-| Parameter | Meaning |
+| Parameter | Bedeutung |
 |---|---|
-| `yoke_w` | Gap of the yoke around the tube, from the gauge print |
-| `cold_cw` | `true` if colder is clockwise looking at the end face, otherwise `false` |
-| `neck_r`, `neck_relief` | Where and how far the yoke face is set back near the hub |
-| `wing_r` | Wing tip radius, 38 by default |
-| `hook_tip_z`, `hook` | Position and size of the clip hooks |
-| `tab_depth_btn`, `tab_depth_far` | Depth of the two bridge legs |
-| `leg_ext_btn`, `leg_ext_far` | Lengthen a bridge leg to fill a worn slot |
-| `screw_hole_d` | Centre hole through all parts, if you want to use the knob screw (read the next section first) |
-| `clr`, `leg_clr`, `fit` | Clearances, to tune for your printer |
+| `yoke_w` | Spaltbreite der Gabel am Rohr, mit den gedruckten Lehren ermittelt |
+| `cold_cw` | `true`, wenn *kälter* beim Blick auf die Stirnfläche im Uhrzeigersinn liegt, sonst `false` |
+| `neck_r`, `neck_relief` | Radius, innerhalb dessen die Anlagefläche am gerundeten Übergang zur Nabe zurückgesetzt ist, und Maß dieses Rücksprungs |
+| `wing_r` | Radius von der Griffachse bis zur Flügelspitze, standardmäßig 38 mm. Bei Änderungen den Abstand zur Wand prüfen. |
+| `hook_tip_z`, `hook` | Höhenlage und Größe der Haken am Halteclip |
+| `tab_depth_btn`, `tab_depth_far` | Eintauchtiefe der Brückenschenkel in die Nut an der Sperrtaste bzw. gegenüber |
+| `leg_ext_btn`, `leg_ext_far` | Seitliche Zugabe am jeweiligen Brückenschenkel, um eine ausgeschlagene Nut auszufüllen. Die beiden Werte stehen für links und rechts beim Blick auf die Stirnfläche mit der Sperrtaste oben. |
+| `screw_hole_d` | Durchmesser einer mittigen Bohrung durch alle Teile für eine längere Griffschraube. Siehe den [Hinweis zur Kalibrierung](#hintergrund-zur-thermostatwelle). |
+| `clr`, `leg_clr`, `fit` | Spiel pro Seite zwischen Kappenkörper und Griff, zwischen Brückenschenkeln und Nuten sowie zwischen den Druckteilen. An den eigenen Drucker anpassbar. |
 
-## Taking the knob off (not needed for this cap)
+## Hintergrund zur Thermostatwelle
 
-The knob comes off after removing the centre screw, but it is easy to lose the temperature
-calibration doing so, and the cap does not require it.
+**Bei der Montage der Ersatzkappe bleibt der Temperaturgriff auf der Armatur.** Die Fotos
+zeigen, wie die Thermostatwelle hinter dem Griff aufgebaut ist. Das habe ich mir bei der
+Entwicklung der Kappe angesehen. Der Griff lässt sich nach dem Lösen der mittigen Schraube
+abnehmen. Dabei kann leicht die Kalibrierung der Temperatur verloren gehen.
 
-| Shaft with adapter | End-on | Inside of the knob |
+| Welle mit Adapter | Stirnansicht | Innenseite des Griffs |
 |---|---|---|
-| ![Shaft](images/shaft_with_adapter.jpg) | ![Shaft end-on](images/shaft_end_on.jpg) | ![Knob inside](images/knob_inside.jpg) |
+| ![Welle mit Adapter](images/shaft_with_adapter.jpg) | ![Stirnansicht der Welle](images/shaft_end_on.jpg) | ![Innenseite des Griffs](images/knob_inside.jpg) |
 
-- The thermostat has a finely splined shaft. A loose adapter sits on it; the adapter has a
-  hexagon on the outside, and the knob sits on that hexagon.
-- The adapter can go onto the splines in many small angular steps, and the knob onto the
-  hexagon in six positions. This is presumably how the temperature is calibrated at the factory.
-- If the adapter comes off together with the knob, its position on the splines is lost.
-- **Before removing the knob, turn it to the 38 °C stop.** That gives a known position to
-  reassemble to.
+Für die ersten beiden Fotos wurde der Adapter ein Stück von der Welle abgezogen.
+So ist ein Teil der Feinverzahnung sichtbar.
 
-## Licence
+- Auf der feinverzahnten Thermostatwelle sitzt ein loser Adapter. Der Adapter hat außen
+  einen Sechskant, auf dem der Griff sitzt.
+- Auf der Verzahnung lässt sich der Adapter in vielen kleinen Winkelschritten aufsetzen,
+  auf dem Sechskant der Griff in sechs Positionen. Vermutlich wird damit die Temperatur
+  ab Werk kalibriert.
+- Kommt der Adapter zusammen mit dem Griff herunter, geht seine Position auf der Verzahnung verloren.
+- **Vor dem Abnehmen den Griff bis zum 38-°C-Anschlag drehen.** So gibt es eine bekannte
+  Stellung für den Zusammenbau.
 
-[Creative Commons Attribution-ShareAlike 4.0 International](LICENSE) (CC BY-SA 4.0).
-This covers the model, the STL files, the photos and this text.
+## Lizenz
 
-## Disclaimer
+[Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International](LICENSE)
+(CC BY-SA 4.0). Die Lizenz gilt für das Modell, die STL-Dateien, die Fotos und diesen Text.
 
-This is an independent repair project. It is not affiliated with or endorsed by the
-manufacturer or the retailer; product names are used only to identify the fixture.
-Use at your own risk.
+## Haftungshinweis
+
+Dies ist ein unabhängiges Reparaturprojekt ohne Verbindung zum Hersteller oder Händler
+und ohne deren Unterstützung. Die Produktnamen dienen der eindeutigen Zuordnung der
+Armatur. Verwendung auf eigene Gefahr.

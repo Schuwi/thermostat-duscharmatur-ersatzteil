@@ -4,11 +4,15 @@ A 3D-printable replacement for the end cap of the temperature knob on the
 **Home Creation "Thermostat-Duscharmatur"** (made by Franz Joseph Schütte GmbH, sold by ALDI),
 with a reconstructed, parametric OpenSCAD model of the knob so nobody has to measure it again.
 
-> **Status: work in progress. The cap has not been printed or test-fitted yet.**
-> On the measured fixture, the two-notch gauge (11.0 mm) fit snugly. The one-notch gauge
-> (10.7 mm) needed force to seat.
+> **Status — Printed and tested on the measured fixture.**
+> The cap was printed as designed and worked smoothly under load with warm water running.
+> With the replacement cap fitted, the temperature knob was much easier to turn.
+> Long-term durability in regular use remains to be seen.
+>
+> The two-notch gauge (11.0 mm) fit snugly. The one-notch gauge (10.7 mm) needed force to seat.
 > The knob dimensions are caliper measurements from one fixture; a few are still estimates
-> (marked `[E]` in the source). Print the gauges and the fit test before the full cap.
+> (marked `[E]` in the source). See [Before you print the cap](#before-you-print-the-cap)
+> to check the fit on your fixture.
 
 ![Replacement cap on the knob](renders/assembly.png)
 
@@ -123,7 +127,7 @@ the stiff one; it bears on the tube close to the bore wall. The clip sits on the
 of the tube. The bridge and clip are separate parts so that they can be printed with the
 layers running along their legs. The yoke flares outward where it joins the cap. A triangular
 gusset above the button tube braces the loaded end. The straight passage through the yoke
-lets the bridge slide into place. The reinforced body still needs a physical torque test.
+lets the bridge slide into place.
 
 ![Body underside with the yoke](renders/body_underside.png)
 

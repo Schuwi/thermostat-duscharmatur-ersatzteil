@@ -95,9 +95,10 @@ Alle Maße in mm.
 | Bogenförmige Nuten, Größe | 6,0–6,4 × 1,7 | gemessen |
 | Nut an der Sperrtaste | geschlossene Tasche, 3,6 tief | gemessen |
 | Nut gegenüber der Sperrtaste | Wand etwa 2 tief, darunter offen bis etwa 17 | gemessen |
-| Rastöffnungen in der Bohrungswand | 4, mindestens 5 breit, Oberkante höchstens 2 unter der Stirnfläche | gemessen, schwer zugänglich |
-| Durchmesser des Rohrs von der Nabe zur Sperrtaste | ca. 11 (±0,5, möglicherweise 12) | gemessen, schwer zugänglich |
+| Rastöffnungen in der Bohrungswand | 4, mindestens 5 breit, Oberkante höchstens 2 unter der Stirnfläche, unten bis zum Bohrungsgrund offen | gemessen, schwer zugänglich |
+| Durchmesser der Rundung am Rohr von der Nabe zur Sperrtaste | ca. 11 (±0,5) | gemessen, schwer zugänglich |
 | Rohroberkante unter der Stirnfläche | 2,85 | gemessen |
+| Rohrprofil | oben halbrund, ab der größten Breite senkrechte Seiten. Die Bohrungswand ist um das Rohr geschlossen. | beobachtet |
 | Übergänge des Rohrs | gerundeter Übergang an der Nabe, scharfe Kante an der Bohrungswand | beobachtet |
 | Sperrtaste, Durchmesser / Höhe | 9,3 / 5,5 | gemessen |
 | Achse der Sperrtaste unter der Randoberkante | 9,95 | gemessen |

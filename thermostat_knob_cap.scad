@@ -33,6 +33,7 @@ hub_d_bot   = 16.78;  // [M] hub at hub_ref_depth: a 4.0 mm drill bit just fits 
 hub_ref_depth = 13.35; // [M] depth of the bore floor below the end face; the bore wall itself is straight
 slot_out_span= 34.20; // [M] distance between OUTER edges of the two slots
 slot_rw = 1.7; // [M] slot radial width
+slot_btn_depth = 3.6; // [M] button-side pocket depth / Tiefe der Tasche an der Sperrtaste
 
 // DE: knob_len reicht von der Fuge bis zur Randoberkante. lip_h ist die Höhe des Rands über
 // der Stirnfläche, in einer Kerbe gemessen. hub_ref_depth ist die Tiefe bis zum Bohrungsgrund.
@@ -42,9 +43,9 @@ slot_rw = 1.7; // [M] slot radial width
 
 /* [Knob - estimated] */
 slot_w = 6.2; // [M] slot tangential (chord) width, measured 6.0-6.4
+slot_pocket_wall = 1.2; // [E] wall thickness around the closed pocket / Wandstärke der geschlossenen Tasche
 bore_slot_w = 5.0; // [M] the 4 snap windows in the bore wall, "at least 5"
-bore_slot_d = 1.0;    // [E]
-tube_d = 11.0; // [M] tube around the button, +-0.5 (concentric-with-button check suggests ~12)
+tube_d = 11.0; // [M] diameter of rounded tube top / Durchmesser der Rohrrundung (±0.5 mm)
 tube_top_z = -2.85; // [M] tube crest below end face
 face_t = 2.0; // [M] recess edge is no more than 2 below the face
 recess_depth = hub_ref_depth; // floor of the bore
@@ -57,8 +58,7 @@ btn_from_end = 9.95; // [M] button axis below lip top = 14.6 - 9.3/2
 btn_ang     = 90;
 
 // DE: slot_w misst die Nutenbreite in tangentialer Richtung (Sehne, gemessen 6,0–6,4 mm).
-// bore_slot_w ist die Breite der Rastöffnungen. Ihre Tiefe ist in knob() direkt modelliert.
-// bore_slot_d dient als Schätzwert.
+// bore_slot_w ist die Breite der Rastöffnungen, die bis zum Bohrungsgrund reichen.
 // face_t gibt den Abstand ihrer Oberkante zur Stirnfläche an (höchstens 2 mm).
 // tube_d ist der Durchmesser des Rohrs zur Sperrtaste. tube_top_z ist die Höhe seiner
 // Oberkante relativ zur Stirnfläche. btn_d und btn_h sind Durchmesser und Höhe der Sperrtaste.
@@ -94,13 +94,17 @@ lip_ri   = knob_r - lip_t;
 slot_ro  = slot_out_span/2;
 slot_ri  = slot_ro - slot_rw;
 lever_ro = lever_span - cap_d/2; // outer radius of lever
+tube_axis_z = tube_top_z - tube_d/2;
 
-module slots2d() {
-    for (a = [90, 270]) rotate(a)
-        intersection() {   // arc-shaped slot following the circle
-            difference() { circle(r=slot_ro); circle(r=slot_ri); }
-            translate([0, -slot_w/2]) square([slot_ro+1, slot_w]);
-        }
+module slot2d(a) {
+    rotate(a) intersection() {   // arc-shaped slot following the circle
+        difference() { circle(r=slot_ro); circle(r=slot_ri); }
+        translate([0, -slot_w/2]) square([slot_ro+1, slot_w]);
+    }
+}
+
+module button_pocket() {
+    translate([0,0,-slot_btn_depth]) linear_extrude(slot_btn_depth+eps) slot2d(btn_ang);
 }
 
 module knob() {
@@ -118,25 +122,44 @@ module knob() {
         }
         // bore through the end-face ring
         translate([0,0,-face_t-eps]) cylinder(d=bore_d, h=face_t+2*eps);
-        // cavity behind the ring
-        translate([0,0,-recess_depth]) cylinder(r=lip_ri-1, h=recess_depth-face_t);
-        // slots
-        translate([0,0,-face_t-eps]) linear_extrude(face_t+2*eps) slots2d();
+        // Leave material around the button-side pocket when hollowing out the knob.
+        // DE: Beim Aushöhlen Material rund um die Tasche an der Sperrtaste stehen lassen.
+        translate([0,0,-recess_depth]) linear_extrude(recess_depth-face_t)
+            difference() {
+                circle(r=lip_ri-1);
+                offset(delta=slot_pocket_wall) slot2d(btn_ang);
+            }
+        // Closed pocket at the button, through-slot in the opposite face wall.
+        // DE: Geschlossene Tasche an der Sperrtaste, gegenüber eine nach unten offene Nut.
+        button_pocket();
+        translate([0,0,-face_t-eps]) linear_extrude(face_t+2*eps) slot2d(btn_ang+180);
     }
-    // straight bore wall below the end-face ring, with the 4 snap windows (upper edge at -face_t)
+    // Continuous bore wall around the tube. Four diagonal openings run down to the bore floor.
+    // DE: Die Bohrungswand ist um das Rohr geschlossen. Die vier Rastöffnungen reichen bis zum Grund.
     color("silver") difference() {
         translate([0,0,-recess_depth]) cylinder(r=bore_d/2+1.2, h=recess_depth-face_t+eps);
         translate([0,0,-recess_depth-eps]) cylinder(d=bore_d, h=recess_depth);
-        for (a = [45:90:359]) rotate(a) translate([bore_d/2-1, -bore_slot_w/2, -face_t-6])
-            cube([4, bore_slot_w, 6]);
-        rotate(btn_ang) translate([0,-tube_d/2,-recess_depth]) cube([20, tube_d, recess_depth]);
+        for (a = [45:90:359]) rotate(a) translate([bore_d/2-1, -bore_slot_w/2, -recess_depth-eps])
+            cube([4, bore_slot_w, recess_depth-face_t+eps]);
     }
     // conical hub + screw (screw head level with lip top)
     color("gainsboro") translate([0,0,-recess_depth]) cylinder(d1=hub_d_bot, d2=hub_d, h=recess_depth - 0.6);
     color("dimgray")   translate([0,0,-0.6-eps]) cylinder(d1=screw_head_d, d2=screw_head_d*0.6, h=lip_h+0.6);
-    // tube from hub to button
-    color("gainsboro") rotate(btn_ang) translate([hub_d/2-1, 0, tube_top_z-tube_d/2])
-        rotate([0,90,0]) cylinder(d=tube_d, h=lip_ri-hub_d/2);
+    // Tube from hub to button: semicircular top and vertical sides down to the bore floor.
+    // DE: Das Rohr ist oben halbrund. Ab der größten Breite laufen die Seiten senkrecht nach unten.
+    color("gainsboro") difference() {
+        rotate(btn_ang) translate([hub_d/2-1, 0, 0])
+            rotate([90,0,90]) linear_extrude(lip_ri-hub_d/2)
+                union() {
+                    translate([-tube_d/2,-recess_depth-eps])
+                        square([tube_d, tube_axis_z+recess_depth+2*eps]);
+                    intersection() {
+                        translate([0,tube_axis_z]) circle(d=tube_d);
+                        translate([-tube_d/2,tube_axis_z]) square([tube_d,tube_d/2]);
+                    }
+                }
+        button_pocket();
+    }
     // override button
     color("silver") rotate(btn_ang) translate([knob_r-1, 0, lip_h-btn_from_end])
         rotate([0,90,0]) cylinder(d=btn_d, h=btn_h+1);
@@ -460,4 +483,4 @@ else if (show == "knob") knob();
 else if (show == "cap") old_cap();
 else if (show == "exploded") { knob(); translate([0,0,18]) old_cap(); }
 else { knob(); old_cap(); }
-echo(leg=[br_w, br_yo-br_yi], btn_axis_z=lip_h-btn_from_end, tube_axis_z=tube_top_z-tube_d/2);
+echo(leg=[br_w, br_yo-br_yi], btn_axis_z=lip_h-btn_from_end, tube_axis_z=tube_axis_z);

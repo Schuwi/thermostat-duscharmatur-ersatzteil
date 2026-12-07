@@ -90,9 +90,10 @@ All values in mm.
 | Arc slots: size | 6.0–6.4 × 1.7 | measured |
 | Slot next to the button | closed pocket, 3.6 deep | measured |
 | Slot opposite the button | wall about 2 deep, open below to about 17 | measured |
-| Bore recesses (snap seats) | 4, at least 5 wide, edge at most 2 below the face | measured, hard to reach |
-| Tube from hub to button: diameter | about 11 (±0.5, possibly 12) | measured, hard to reach |
+| Bore recesses (snap seats) | 4, at least 5 wide, upper edge at most 2 below the face, open down to the bore floor | measured, hard to reach |
+| Tube from hub to button: diameter of rounded top | about 11 (±0.5) | measured, hard to reach |
 | Tube: top below end face | 2.85 | measured |
+| Tube profile | semicircular top with vertical sides from its widest point. The bore wall is solid around the tube. | observed |
 | Tube: where it meets the hub | soft blend; the edge where it meets the bore wall is sharp | observed |
 | Override button: diameter / height | 9.3 / 5.5 | measured |
 | Override button: axis below lip top | 9.95 | measured |
